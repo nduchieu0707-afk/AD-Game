@@ -1,0 +1,29 @@
+[gd_scene load_steps=4 format=3 uid="uid://dln7xvh5j64i8"]
+
+[ext_resource type="Script" uid="uid://6sruw1x5rvuf" path="res://gate.gd" id="1_15vrf"]
+[ext_resource type="Texture2D" uid="uid://c7m63rwk3vuuk" path="res://gate.png" id="2_ikl61"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_x0ka3"]
+radius = 41.0
+height = 170.0
+
+[node name="Area2D" type="Area2D"]
+script = ExtResource("1_15vrf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(2.9999084, -2.0000458)
+rotation = 0.36651915
+shape = SubResource("CapsuleShape2D_x0ka3")
+
+[node name="Label" type="Label" parent="."]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.4, 0.4)
+skew = 0.39618975
+texture = ExtResource("2_ikl61")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+
+[node name="Timer" type="Timer" parent="."]

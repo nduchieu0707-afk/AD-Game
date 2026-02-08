@@ -1,0 +1,47 @@
+[gd_scene load_steps=9 format=3 uid="uid://ddiwntfiw3n7r"]
+
+[ext_resource type="PackedScene" uid="uid://buyvjxbiwje3f" path="res://character_body_2d.tscn" id="1_0hol4"]
+[ext_resource type="PackedScene" uid="uid://bg87gjv5h0fet" path="res://enemy.tscn" id="4_kdubu"]
+[ext_resource type="Script" uid="uid://d2w4mpv2333hh" path="res://spawn_gate.gd" id="4_q6r6c"]
+[ext_resource type="PackedScene" uid="uid://byq4fgrnvbrb2" path="res://enemy2bosss.tscn" id="5_d21ai"]
+[ext_resource type="PackedScene" uid="uid://dln7xvh5j64i8" path="res://gate.tscn" id="5_kdubu"]
+[ext_resource type="Script" uid="uid://duclwo0qfrbww" path="res://spawn.gd" id="7_d21ai"]
+[ext_resource type="Script" uid="uid://dug1r7vnyhf5m" path="res://player_count_label.gd" id="7_rj586"]
+[ext_resource type="Texture2D" uid="uid://cfkqfsno4wsqj" path="res://back.jpg" id="8_rj586"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="CharacterBody2D" parent="." instance=ExtResource("1_0hol4")]
+position = Vector2(250, 469)
+
+[node name="enemy" parent="." instance=ExtResource("4_kdubu")]
+position = Vector2(-76, -48)
+
+[node name="ZombieSpawner" type="Node2D" parent="."]
+position = Vector2(819, 281)
+script = ExtResource("7_d21ai")
+zombie_scene = ExtResource("4_kdubu")
+boss_scene = ExtResource("5_d21ai")
+
+[node name="GateSpawner" type="Node2D" parent="."]
+script = ExtResource("4_q6r6c")
+gate_scene = ExtResource("5_kdubu")
+
+[node name="Area2D" parent="." instance=ExtResource("5_kdubu")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="PlayerCountLabel" type="Label" parent="CanvasLayer"]
+offset_right = 40.0
+offset_bottom = 23.0
+script = ExtResource("7_rj586")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_mirroring = Vector2(1920, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer"]
+position = Vector2(535, 47)
+scale = Vector2(2, 2)
+texture = ExtResource("8_rj586")
